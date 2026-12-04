@@ -33,10 +33,13 @@ On a YouTube watch page, the comments and the full description sit *below* the v
 - **The video stays visible.** The sidebar is as tall as the window and scrolls on its own.
 - **Everything still works.** Replies, likes, sorting, "load more" and timestamp links behave as usual, because the extension uses YouTube's own elements instead of copies.
 - **Remembers your tab** and the scroll position of each tab.
-- **Stays out of the way:** in theater mode, fullscreen and narrow windows it switches off and YouTube looks exactly as normal.
+- **Settings:** choose the start tab, hide tabs, change their order, and decide whether a playlist or live chat jumps to the front. Open them from the extension's details in `chrome://extensions` or `about:addons`.
+- **Keyboard shortcuts:** `Alt`+`Shift`+`1`…`9` selects the 1st…9th tab.
+- **Theater mode:** the tabs stay in the right column below the player (can be switched off in the settings).
+- **Stays out of the way:** in fullscreen and narrow windows it switches off and YouTube looks exactly as normal.
 - **Light and dark theme.**
 - **English and German UI**, easy to translate.
-- **No tracking, no network requests, no external code.** Only one permission: `storage`, to remember the last tab.
+- **No tracking, no network requests, no external code.** Only one permission: `storage`, to remember the last tab and your settings.
 
 ## Install
 
@@ -84,6 +87,8 @@ Moving instead of cloning is the important idea: YouTube's components keep their
 ├── manifest.json          Extension manifest (Manifest V3)
 ├── src/
 │   ├── content.js         All logic: panel, tabs, moving nodes, sync
+│   ├── settings.js        Settings defaults and validation (shared)
+│   ├── options.html/.js   Settings page
 │   └── styles.css         Panel and tab styles (light and dark)
 ├── _locales/
 │   ├── en/messages.json   English strings (default)
@@ -91,7 +96,8 @@ Moving instead of cloning is the important idea: YouTube's components keep their
 ├── icons/                 16, 32, 48, 128 px icons
 ├── scripts/
 │   ├── package.sh         Builds the ZIP for the Chrome Web Store
-│   └── make_icons.py      Re-generates the icons (no dependencies)
+│   ├── make_icons.py      Re-generates the icons (no dependencies)
+│   └── test-settings.js   Self-check for settings.js: node scripts/test-settings.js
 └── docs/
     ├── store-listing.md   Texts for the Chrome Web Store listing
     └── store-assets/      Screenshots and promo tiles for the store

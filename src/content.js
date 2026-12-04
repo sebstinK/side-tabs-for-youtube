@@ -47,7 +47,21 @@
     { key: 'description', label: () => t('tabDescription', 'Info') },
     { key: 'comments', label: () => t('tabComments', 'Comments') },
   ];
-  const FIXED_TABS = TABS.filter((tab) => !tab.shown).map((tab) => tab.key);
+
+  // Settings from the options page (src/settings.js). They decide which fixed tabs exist
+  // and in which order; a hidden tab's content simply stays where YouTube puts it.
+  const S = globalThis.ytsSettings;
+  let cfg = S.normalize();
+  let tabs = TABS;       // tabs in the panel, in bar order
+  let FIXED_TABS = [];   // the visible fixed tabs (Recommended, Info, Comments)
+
+  function applySettings(raw) {
+    cfg = S.normalize(raw);
+    FIXED_TABS = cfg.order.filter((k) => !cfg.hidden.includes(k));
+    tabs = [...TABS.filter((tab) => tab.shown), ...FIXED_TABS.map((k) => TABS.find((tab) => tab.key === k))];
+    if (FIXED_TABS.includes(cfg.startTab)) state.preferred = state.active = cfg.startTab;
+    if (!FIXED_TABS.includes(state.preferred)) state.preferred = FIXED_TABS[0];
+  }
 
   // YouTube's side panels (transcript, chapters, products, …) live together in #panels.
   // That container goes into one shared pane; every opened panel gets a tab of its own,
@@ -119,15 +133,15 @@
     return null;
   }
 
-  // The panel only makes sense in the default two-column layout.
-  // In theater mode, fullscreen and narrow windows YouTube rearranges the page itself.
+  // The panel only makes sense with two columns. In fullscreen and narrow windows YouTube
+  // rearranges the page itself; in theater mode the columns sit below the full-width player.
   function shouldMount(flexy) {
     return (
       location.pathname === '/watch' &&
       flexy &&
       !flexy.hidden &&
       flexy.hasAttribute('is-two-columns_') &&
-      !flexy.hasAttribute('theater') &&
+      (cfg.theater || !flexy.hasAttribute('theater')) &&
       !flexy.hasAttribute('fullscreen')
     );
   }
@@ -145,7 +159,7 @@
 
     state.bar = bar;
 
-    for (const { key, label, fill, shown } of TABS) {
+    for (const { key, label, fill, shown } of tabs) {
       const btn = makeButton(key, label());
       btn.hidden = Boolean(shown);
       bar.appendChild(btn);
@@ -553,7 +567,7 @@
       const on = Boolean(el && shown(el));
       state.buttons[key].hidden = !on;
       if (on) {
-        now.set(key, { id: id(), focus: true });
+        now.set(key, { id: id(), focus: cfg.autoOpen });
         const text = label();
         if (state.buttons[key].textContent !== text) state.buttons[key].textContent = state.buttons[key].title = text;
       }
@@ -588,7 +602,7 @@
     if (!state.panel) return;
     watchPreview();
 
-    for (const { key } of TABS) {
+    for (const { key } of tabs) {
       const candidate = findCandidate(flexy, SELECTORS[key]);
       if (candidate && framesSettled(candidate)) moveIn(key, candidate, state.panes[key]);
     }
@@ -596,6 +610,7 @@
     if (panels) moveIn(PANELS_PANE, panels, state.panes[PANELS_PANE]);
     for (const { key } of PINNED) {
       const slot = state.slots[key];
+      if (!slot) continue; // its tab is hidden
       const candidate = findCandidate(flexy, SELECTORS[key], slot);
       if (candidate) moveIn(key, candidate, slot);
     }
@@ -625,19 +640,50 @@
     window.addEventListener('yt-navigate-finish', scheduleSync);
     // Capture phase + passive:false so we can take over the wheel before the page scrolls.
     document.addEventListener('wheel', onWheel, { capture: true, passive: false });
+    document.addEventListener('keydown', onKey, true);
+    // Settings changed on the options page: rebuild the panel with them.
+    try {
+      globalThis.chrome?.storage?.onChanged?.addListener((changes, area) => {
+        if (area !== 'sync' || !changes[S.KEY]) return;
+        unmount();
+        applySettings(changes[S.KEY].newValue);
+        scheduleSync();
+      });
+    } catch (_) { /* extension was reloaded */ }
     scheduleSync();
   }
 
+  // Alt+Shift+1…9 selects the nth visible tab. e.code, because Alt changes e.key on a Mac.
+  function onKey(e) {
+    if (!state.panel || !e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey) return;
+    const n = /^Digit([1-9])$/.exec(e.code)?.[1];
+    const target = e.composedPath()[0];
+    if (!n || (target instanceof Element && (target.isContentEditable || target.closest('input, textarea, select')))) return;
+    const btn = [...state.bar.children].filter((b) => !b.hidden)[n - 1];
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    btn.click();
+  }
+
+  // Start with the stored settings and, for "last used", the last selected tab.
+  function init(last, settings) {
+    applySettings(settings);
+    if (cfg.startTab === 'last' && FIXED_TABS.includes(last)) state.preferred = state.active = last;
+    start(); // a hidden start tab has no button, so selectTab() falls back to state.preferred
+
+  }
+
   try {
-    if (store) {
-      store.get(STORAGE_KEY, (res) => {
-        if (FIXED_TABS.includes(res?.[STORAGE_KEY])) state.preferred = state.active = res[STORAGE_KEY];
-        start();
+    const sync = globalThis.chrome?.storage?.sync;
+    if (store && sync) {
+      store.get(STORAGE_KEY, (local) => {
+        sync.get(S.KEY, (res) => init(local?.[STORAGE_KEY], res?.[S.KEY]));
       });
     } else {
-      start();
+      init();
     }
   } catch (_) {
-    start();
+    init();
   }
 })();

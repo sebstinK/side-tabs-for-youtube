@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="optTitle">Side Tabs for YouTube</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --fg: #0f0f0f;
+    --muted: #606060;
+    --bg: #ffffff;
+    --line: rgba(0, 0, 0, 0.1);
+    --btn: rgba(0, 0, 0, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #f1f1f1;
+      --muted: #aaaaaa;
+      --bg: #0f0f0f;
+      --line: rgba(255, 255, 255, 0.12);
+      --btn: rgba(255, 255, 255, 0.1);
+    }
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    max-width: 560px;
+    font: 14px/1.5 Roboto, Arial, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  h2 {
+    font-size: 15px;
+    margin: 20px 0 8px;
+  }
+  h2:first-child { margin-top: 0; }
+  p.hint {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  select { font: inherit; padding: 4px 6px; }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  li + li { border-top: 1px solid var(--line); }
+  li label { flex: 1; }
+  li button {
+    font: inherit;
+    width: 32px;
+    height: 28px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--btn);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  li button:disabled { opacity: 0.35; cursor: default; }
+  .check { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+  .check input { margin-top: 3px; }
+  kbd {
+    font: 12px ui-monospace, Menlo, monospace;
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <h2 data-i18n="optTabs">Tabs</h2>
+  <ol id="order"></ol>
+  <p class="hint" data-i18n="optTabsHint">Unchecked tabs are hidden; their content stays in YouTube's usual place.</p>
+
+  <h2><label for="startTab" data-i18n="optStartTab">Start tab</label></h2>
+  <select id="startTab">
+    <option value="last" data-i18n="optStartLast">Last used</option>
+    <option value="related" data-i18n="tabRelated">Recommended</option>
+    <option value="description" data-i18n="tabDescription">Info</option>
+    <option value="comments" data-i18n="tabComments">Comments</option>
+  </select>
+
+  <h2 data-i18n="optBehaviour">Behaviour</h2>
+  <label class="check"><input type="checkbox" id="autoOpen"><span data-i18n="optAutoOpen">Bring a playlist, queue or live chat to the front when it appears</span></label>
+  <label class="check"><input type="checkbox" id="theater"><span data-i18n="optTheater">Show the tabs in theater mode too</span></label>
+
+  <h2 data-i18n="optShortcuts">Keyboard shortcuts</h2>
+  <p class="hint"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>1</kbd>…<kbd>9</kbd> <span data-i18n="optShortcutsHint">selects the 1st…9th tab.</span></p>
+
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

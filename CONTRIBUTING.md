@@ -21,7 +21,13 @@ YouTube changes its page markup from time to time, and that is the most common r
 
 ## Manual test checklist
 
-There are no automated tests yet, because the extension runs against the live YouTube site. Before opening a pull request, check:
+A smoke test (`tests/smoke.js`) loads the extension into Chromium, opens a video on live YouTube and checks that the tabs and their content are there. GitHub Actions runs it on every push to `main` and every Monday, so a YouTube markup change shows up as a failed run. To run it locally:
+
+```bash
+npm i --no-save playwright@1.62.1 && npx playwright install chromium && node tests/smoke.js
+```
+
+It covers only the basics. Before opening a pull request, also check by hand:
 
 - [ ] Open a video: the three tabs appear in the right column.
 - [ ] **Comments** tab: comments load, more load when you scroll down, replies expand, sorting works.
@@ -31,11 +37,14 @@ There are no automated tests yet, because the extension runs against the live Yo
 - [ ] With a large window, scroll the whole page down: the tabs stay at the top of the window.
 - [ ] Scroll with the mouse over a playing hover preview and over the tab bar: the sidebar scrolls, not the page.
 - [ ] Click a recommended video: the tabs show the new video's content.
-- [ ] Theater mode on and off: the layout is correct both ways.
+- [ ] Theater mode on and off: the tabs sit in the right column below the player, and the layout is correct both ways. With "Show the tabs in theater mode too" off, theater mode looks like plain YouTube.
 - [ ] Fullscreen on and off.
 - [ ] Make the window narrow (single column) and wide again: recommendations and comments are visible below the video when narrow, back in the tabs when wide.
 - [ ] Go to the YouTube home page: no panel, no console errors.
 - [ ] Light and dark theme.
+- [ ] `Alt`+`Shift`+`2` selects the 2nd tab; the same keys typed in the comment box are not swallowed.
+- [ ] Settings page: hide a tab (its content shows in YouTube's usual place), change the order and the start tab, turn auto-open and theater mode off. Each change shows in an open YouTube tab without reloading. The last visible tab can't be hidden.
+- [ ] `node scripts/test-settings.js` prints `settings ok`.
 
 ## Code guidelines
 

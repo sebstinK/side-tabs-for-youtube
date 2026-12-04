@@ -38,5 +38,53 @@
   "tabMore": {
     "message": "More",
     "description": "Tab label for a side panel without a title."
+  },
+  "optTitle": {
+    "message": "Side Tabs for YouTube – Settings",
+    "description": "Options page."
+  },
+  "optTabs": {
+    "message": "Tabs",
+    "description": "Options page."
+  },
+  "optTabsHint": {
+    "message": "Unchecked tabs are hidden; their content stays in YouTube's usual place.",
+    "description": "Options page."
+  },
+  "optStartTab": {
+    "message": "Start tab",
+    "description": "Options page."
+  },
+  "optStartLast": {
+    "message": "Last used",
+    "description": "Options page."
+  },
+  "optBehaviour": {
+    "message": "Behaviour",
+    "description": "Options page."
+  },
+  "optAutoOpen": {
+    "message": "Bring a playlist, queue or live chat to the front when it appears",
+    "description": "Options page."
+  },
+  "optTheater": {
+    "message": "Show the tabs in theater mode too",
+    "description": "Options page."
+  },
+  "optShortcuts": {
+    "message": "Keyboard shortcuts",
+    "description": "Options page."
+  },
+  "optShortcutsHint": {
+    "message": "selects the 1st…9th tab.",
+    "description": "Options page."
+  },
+  "optMoveUp": {
+    "message": "Move up",
+    "description": "Options page."
+  },
+  "optMoveDown": {
+    "message": "Move down",
+    "description": "Options page."
   }
 }

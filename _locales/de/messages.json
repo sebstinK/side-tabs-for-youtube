@@ -28,5 +28,41 @@
   },
   "tabMore": {
     "message": "Mehr"
+  },
+  "optTitle": {
+    "message": "Side Tabs for YouTube – Einstellungen"
+  },
+  "optTabs": {
+    "message": "Tabs"
+  },
+  "optTabsHint": {
+    "message": "Abgewählte Tabs werden ausgeblendet; ihr Inhalt bleibt an YouTubes üblicher Stelle."
+  },
+  "optStartTab": {
+    "message": "Start-Tab"
+  },
+  "optStartLast": {
+    "message": "Zuletzt benutzt"
+  },
+  "optBehaviour": {
+    "message": "Verhalten"
+  },
+  "optAutoOpen": {
+    "message": "Playlist, Warteschlange oder Live-Chat in den Vordergrund holen, wenn sie erscheinen"
+  },
+  "optTheater": {
+    "message": "Tabs auch im Kinomodus zeigen"
+  },
+  "optShortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "optShortcutsHint": {
+    "message": "wählt den 1.…9. Tab."
+  },
+  "optMoveUp": {
+    "message": "Nach oben"
+  },
+  "optMoveDown": {
+    "message": "Nach unten"
   }
 }
