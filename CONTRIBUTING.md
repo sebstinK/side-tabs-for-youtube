@@ -57,5 +57,5 @@ There are no automated tests yet, because the extension runs against the live Yo
 
 1. Bump `version` in `manifest.json` and add an entry to `CHANGELOG.md`.
 2. Run `./scripts/package.sh`.
-3. Upload `dist/side-tabs-for-youtube-<version>.zip` in the Chrome Web Store developer dashboard.
+3. Upload `dist/side-tabs-for-youtube-<version>.zip` in the Chrome Web Store developer dashboard and on addons.mozilla.org (Developer Hub). It is the same file for both.
 4. Tag the release: `git tag v<version> && git push --tags`.

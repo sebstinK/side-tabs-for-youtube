@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-04
+
+### Added
+- Firefox support (Firefox 140 or newer). The same package works in Chrome and Firefox; the README explains how to load it in Firefox from source.
+
 ## [1.1.2] - 2026-11-12
 
 ### Added

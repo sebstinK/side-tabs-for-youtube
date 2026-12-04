@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the ZIP for the Chrome Web Store: dist/side-tabs-for-youtube-<version>.zip
+# Builds the ZIP for the Chrome Web Store and Firefox Add-ons (same file): dist/side-tabs-for-youtube-<version>.zip
 # Only the files the extension needs at runtime go into the package.
 set -euo pipefail
 

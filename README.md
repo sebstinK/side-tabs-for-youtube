@@ -57,6 +57,15 @@ Works in Chrome, Brave, Edge, Opera and Vivaldi. Updates arrive automatically.
 4. Click **Load unpacked** and select the repository folder (the one containing `manifest.json`).
 5. Reload any open YouTube tab.
 
+### From source (Firefox 140 or newer)
+
+1. Get the repository as above.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and select `manifest.json` in the repository folder.
+4. Reload any open YouTube tab.
+
+Firefox removes temporary add-ons when it restarts.
+
 ## How it works
 
 YouTube is a single-page app built from Polymer web components. The extension is one content script (`src/content.js`) plus one stylesheet (`src/styles.css`):
